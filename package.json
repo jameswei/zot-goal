@@ -1,0 +1,16 @@
+{
+  "name": "zot-goal",
+  "version": "0.2.0",
+  "description": "Run-until-goal-achieved loop for zot",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "bun test.mjs",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "zot-goal",
+  "version": "0.2.0",
+  "exec": "./run.sh",
+  "language": "typescript",
+  "description": "Run-until-goal-achieved loop for zot (issue #31)",
+  "enabled": true
+}
