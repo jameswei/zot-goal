@@ -5,7 +5,7 @@ A zot extension that implements "Run, Until, Goal Achieved". Save one session ob
 ## Install
 
 ```bash
-zot ext install https://github.com/patriceckhart/zot-review
+zot ext install https://github.com/patriceckhart/zot-goal
 ```
 
 ## How the loop works
