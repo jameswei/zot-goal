@@ -72,10 +72,12 @@ Then restart zot or run `/reload-ext`.
 
 ## Development
 
+The extension has zero runtime dependencies and runs straight from source: `run.sh` uses bun if available, otherwise node >= 22.6 with type stripping. No `node_modules` directory is needed to install or run it.
+
 ```bash
-bun install        # dev deps for typechecking only, runtime has none
+bun test.mjs       # works without any install
+bun install        # only for `bun run typecheck` (typescript + @types/node)
 bun run typecheck
-bun test.mjs
 ```
 
 Tests stub the worker via `ZOT_GOAL_RPC_CMD`, so they run without a real model or API key.
