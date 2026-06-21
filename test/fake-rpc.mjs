@@ -23,6 +23,9 @@ function emit(obj) {
 
 process.stdin.on("data", () => {
   emit({ type: "response", id: "x", command: "prompt", success: true, data: { started: true } });
+  if (verdict === "hang") {
+    return;
+  }
   if (verdict === "wall") {
     emit({
       type: "assistant_message",

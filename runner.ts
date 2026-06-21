@@ -145,12 +145,12 @@ export class GoalRunner {
           run.outcome = "achieved";
           break;
         }
+        if (this.stopping) break;
         if (run.walls >= config.max_walls) {
           run.outcome = "blocked";
           run.last_reason = run.last_reason || `hit ${run.walls} blocking walls`;
           break;
         }
-        if (this.stopping) break;
         await sleep(config.interval_seconds * 1000, () => this.stopping);
       }
 

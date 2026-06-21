@@ -209,4 +209,35 @@ async function shutdown(ext) {
   }
 }
 
+// 6. /goal stop wins over wall accounting when killed workers look like errors.
+{
+  const counter = join(tmpdir(), `zot-goal-counter-${Date.now()}-e`);
+  writeFileSync(counter, "0");
+  const ext = startExtension({
+    ZOT_GOAL_RPC_CMD: `node ${fakeRpc}`,
+    FAKE_RPC_COUNTER: counter,
+    FAKE_RPC_SCRIPT: "hang",
+  });
+  try {
+    await handshake(ext);
+    ext.send({ type: "command_invoked", id: "e-0", name: "goal", args: "set walls 1" });
+    await ext.waitFor((f) => f.id === "e-0");
+    ext.send({ type: "command_invoked", id: "e-1", name: "goal", args: "run endless polishing" });
+    await ext.waitFor((f) => f.id === "e-1");
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    ext.send({ type: "command_invoked", id: "e-2", name: "goal", args: "stop" });
+    const stopAck = await ext.waitFor((f) => f.id === "e-2");
+    assert.match(stopAck.display, /Stopping/);
+    await ext.waitFor((f) => f.type === "notify" && /Goal run stopped/.test(f.message), 15000);
+    const state = JSON.parse(readFileSync(join(ext.tempDir, "goal-state.json"), "utf8"));
+    assert.equal(state.goal.status, "active");
+    assert.equal(state.run.outcome, "stopped");
+    assert.equal(state.run.running, false);
+    await shutdown(ext);
+  } finally {
+    ext.child.kill();
+    rmSync(counter, { force: true });
+  }
+}
+
 console.log("all tests passed");
